@@ -26,11 +26,11 @@ public class EmailServiceImpl implements EmailService {
             MimeMessage mensaje = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(mensaje, true);
 
-            // 🔹 Variables que se mandan al HTML
+            // Variables que se mandan al HTML
             Context context = new Context();
             context.setVariable("nombre", nombre);
 
-            // 🔹 Procesar plantilla HTML
+            // Procesar plantilla HTML
             String contenidoHtml = templateEngine.process("correo", context);
 
             helper.setTo(para);
